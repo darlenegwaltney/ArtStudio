@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Art Studio</title>
+<meta name="description" content="Turn a museum painting or your own photo into a realistic drawing, then paint it on screen or follow a step-by-step guide at a real easel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Art Studio">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+
+<main id="home" data-at="menu">
+  <section class="cover" data-on="menu">
+    <img src="hero.webp" alt="Wheat Field with Cypresses, half pencil sketch and half painted in oils" width="1250" height="1000">
+    <div class="pitch">
+      <div class="top"><h1>Art Studio</h1></div>
+      <nav id="menuList" aria-label="Main menu">
+        <div id="kinds">
+          <button data-start="app"><i><svg viewBox="0 0 24 24"><path d="M6 2h12v20H6zM10 18.500h4M9 13c3 0 4-4 6-7"/></svg></i><span>Digital art project<small>Work here in the app</small></span></button>
+          <button data-start="easel"><i><svg viewBox="0 0 24 24"><path d="M5 4h14v11H5zM12 2v2M8 15l-3 7M16 15l3 7M12 15v5"/></svg></i><span>Physical art project<small>Guided step by step</small></span></button>
+        </div>
+        <button id="surprise"><i><svg viewBox="0 0 24 24"><path d="M12 3l2 6.500 6.500 2.500-6.500 2.500L12 21l-2-6.500L3.500 12 10 9.500zM19 3v4M17 5h4"/></svg></i><span>Inspire me<small>A random picture and medium</small></span></button>
+        <button data-go="mine"><i id="mPic"></i><span>Continue a project<small id="mSum"></small></span></button>
+        <button id="supOpen"><i id="sPic"></i><span>My supplies<small id="supSum"></small></span></button>
+        <button data-go="done"><i id="dPic"></i><span>Finished pieces<small id="dSum"></small></span></button>
+      </nav>
+    </div>
+  </section>
+  <section class="shelf" id="mine" data-on="mine">
+    <div class="bar2"><button class="toMenu"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Menu</button></div>
+    <h1>Continue a project</h1>
+    <p id="mineNote" role="status"></p>
+    <div class="works" id="works"></div>
+    <div id="mineNone"><p>You have no projects in progress yet.</p><button class="btn go" data-go="menu">Start one from the menu</button></div>
+    <div id="mineFoot"><p class="fine">Saved in this browser on this device.</p>
+    <button class="btn" id="fixOpen">A piece won’t open</button></div>
+  </section>
+  <section class="shelf" id="done" data-on="done">
+    <div class="bar2"><button class="toMenu"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Menu</button></div>
+    <h1>Finished pieces</h1>
+    <div class="grid" id="gallery"></div>
+    <div id="doneNone"><p>Pieces you mark as finished will be kept here.</p><button class="btn go" data-go="mine">See my projects</button></div>
+  </section>
+  <section class="shelf" data-on="new">
+    <div class="bar2"><button class="toMenu"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Menu</button></div>
+    <h1 id="newT">New digital art project</h1>
+    <div class="ways">
+      <div><h2>Use a photo</h2><p>A photo gives the most lifelike drawing. It stays on your device.</p>
+        <div class="row"><label class="btn go" for="photo">Choose a photo</label><input id="photo" type="file" accept="image/*"></div></div>
+      <div><h2>Not sure yet?</h2><p>Get a random picture and a medium that suits it.</p><button class="btn go" id="surprise2">Inspire me</button></div>
+    </div>
+    <h2>Pick an art piece</h2>
+    <div class="pickers"><label for="fit">What will you use?</label><select id="fit"></select><label for="cats">Subject</label><select id="cats"></select></div>
+    <details id="tech"><summary></summary><div id="techs"></div></details>
+    <div id="pages"></div>
+    <p class="fine">Pictures from The Metropolitan Museum of Art Open Access collection, in the public domain.</p>
+  </section>
+</main>
+
+<main id="studio">
+  <header>
+    <button id="back" class="ic" aria-label="Back to my projects"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="name"></div>
+    <button id="undo" class="ic" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button id="redo" class="ic" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 6l5 5-5 5M20 11H10a5 5 0 0 0 0 10h3"/></svg></button>
+    <button id="more" class="ic" aria-label="Options"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button>
+    <button id="print" class="go">Print</button>
+  </header>
+  <div id="stage">
+    <div id="sheet"><canvas id="paint"></canvas><canvas id="hint"></canvas><canvas id="ink"></canvas><svg id="nums"></svg></div>
+    <div id="zoom"><button id="zin" class="ic" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" class="ic" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zfit" hidden>Fit</button></div>
+    <button id="peek" aria-label="Show or hide the reference picture" hidden><canvas></canvas><span>Reference</span></button>
+    <button id="gOpen" hidden>Easel guide</button>
+    <div id="toast" role="status"></div>
+    <div id="busy" hidden>Drawing your sketch</div>
+  </div>
+  <div id="tools">
+    <div class="kit" role="group" aria-label="Tools">
+      <button data-tool="brush"><svg viewBox="0 0 24 24"><path d="M4 20c4 0 6-1 6-4a3 3 0 0 0-5-2c-1 1 0 4-1 6zM10 13L19 4l1 1-8 10"/></svg>Brush</button>
+      <button data-tool="blend"><svg viewBox="0 0 24 24"><path d="M5 21c-1-6 2-9 5-9h4c3 0 6 3 5 9M9 12V6a3 3 0 0 1 6 0v6M9 7h6"/></svg>Blend</button>
+      <button data-tool="fill"><svg viewBox="0 0 24 24"><path d="M4 12l8-8 8 8-8 8zM4 12h16M21 16c1 2 1 4 0 4s-1-2 0-4z"/></svg>Fill</button>
+      <button data-tool="eraser"><svg viewBox="0 0 24 24"><path d="M4 15L14 5l6 6-9 9H8zM9 10l6 6M11 20h9"/></svg>Erase</button>
+      <button data-tool="pick"><svg viewBox="0 0 24 24"><path d="M4 20l1-4 8-8 3 3-8 8zM12 7l5 5M14 9l3-4 2 2-4 3"/></svg>Pick</button>
+      <label class="size" for="size"><i id="dot"></i><input id="size" type="range" min="25" max="260" value="100" aria-label="Brush size"></label>
+    </div>
+    <div class="media"><button id="medBtn" aria-haspopup="dialog"></button><div id="tips" role="group" aria-label="Brush or tip"></div></div>
+    <div class="tray" id="tray" role="group" aria-label="Colors"></div>
+  </div>
+</main>
+
+<dialog id="setup"><form method="dialog"><button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h2 id="setName"></h2><p id="setBy" class="fine"></p>
+  <div class="seg" id="place" hidden role="group" aria-label="Where will you paint?"><button data-place="app">In the app</button><button data-place="easel">On my easel</button></div>
+  <div class="lead"><canvas id="setPic"></canvas><div>
+    <p id="placeNote">You get a step-by-step guide for your real canvas: which brushes to use, where to start, what to focus on, and the technique for each step. There is nothing to paint on screen.</p><div id="appOpts"><div class="lab">Lines</div><div class="seg" id="lines" role="group" aria-label="Lines"><button data-lines="gentle">Gentle pencil</button><button data-lines="sharp">Sharp ink</button></div><p id="lineNote" class="fine"></p>
+    <div class="lab">How to paint</div><div class="seg" id="mode" role="group" aria-label="How to paint"><button data-mode="free">Freeform</button><button data-mode="num">By number</button></div><p id="modeNote" class="fine"></p>
+    <div id="lvRow"><div class="lab">Number detail</div><div class="seg" id="level" role="group" aria-label="Number detail"><button data-level="simple">Broad</button><button data-level="medium">Medium</button><button data-level="detailed">Fine</button></div></div></div>
+  </div></div>
+  <h3 id="medT">Choose a medium to start</h3><div class="cards" id="cards"></div>
+</dialog>
+
+<dialog id="guide" aria-labelledby="gTitle">
+  <div class="ghead"><div><p id="gCount" class="fine"></p><h2 id="gTitle"></h2></div><button class="ic" id="gClose" aria-label="Close the guide"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="gbody" id="gBody">
+    <details id="gSteps"><summary></summary><ul id="gStepList"></ul><button class="btn" id="gClear">Clear all checks</button></details>
+    <button class="btn" id="gHere" hidden></button>
+    <div class="gopts"><span><label for="gMed">Medium</label> <select id="gMed"></select></span><span><label for="gSize">Canvas</label> <select id="gSize"></select></span></div>
+    <div class="seg" id="gWhere" role="group" aria-label="What to show"><button data-where="easel">Easel only</button><button data-where="both">Easel and app</button></div>
+    <div class="pair"><button data-pane="a" aria-label="Enlarge the easel target"><span>Aim for this on your easel</span><canvas id="gA"></canvas></button><button data-pane="b" aria-label="Enlarge your app painting"><span id="gBt"></span><canvas id="gB"></canvas></button></div>
+    <div class="gopts"><label class="tick"><input type="checkbox" id="gGrid" checked> Show grid</label><label class="tick"><input type="checkbox" id="gMarks" checked> Show where to start</label></div>
+    <div class="ownsize" id="gOwn" hidden><label for="gW">Width</label><input id="gW" type="number" inputmode="decimal" min="1" step="any"><label for="gH">Height</label><input id="gH" type="number" inputmode="decimal" min="1" step="any"><select id="gU" aria-label="Unit"><option value="in">inches</option><option value="cm">cm</option></select></div>
+    <div id="gFitRow" hidden><div class="seg" id="gFit" role="group" aria-label="How the picture fits"><button data-fit="crop">Fill and trim</button><button data-fit="whole">Whole picture</button></div><label class="tick" id="gPosRow">Move the picture <input id="gPos" type="range" min="0" max="100"></label></div>
+    <p id="gSizeNote" class="fine" role="status"></p>
+    <p id="gTime"></p>
+    <section><h3>Where to start</h3><p id="gWhy"></p><ol id="gStart"></ol><p id="gNote"></p></section>
+    <section><h3 id="gBrushT">Brushes for this step</h3><ul id="gBrush" class="checks"></ul></section>
+    <section id="gExtraBox"><h3>Also set out</h3><ul id="gExtra" class="checks"></ul></section>
+    <section><h3>What to do</h3><ul id="gEasel" class="checks"></ul><p id="gLeft" class="fine" role="status"></p></section>
+    <section class="tech"><h3 id="gTech"></h3><ol id="gHow"></ol></section>
+    <section><h3>Watch out</h3><p id="gBad"></p><h3>Move on when</h3><p id="gOk"></p></section>
+    <section id="gAppBox"><h3>In the app</h3><ul id="gApp"></ul><button class="btn" id="gSet">Set up this step in the app</button></section>
+    <section id="gMix"><h3 id="gMixT"></h3><p id="gTap"></p><ul id="gCols" class="checks"></ul><p id="gBuy"></p><p class="fine" id="gMixN"></p><button class="btn" id="gSup"></button></section>
+  </div>
+  <div class="gfoot"><button class="btn" id="gPrev">Back</button><button class="go" id="gNext">Next step</button></div>
+</dialog>
+
+<dialog id="where" aria-labelledby="wT"><form method="dialog"><button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h2 id="wT">Where it goes</h2>
+  <div id="wCol"><i></i><b></b></div>
+  <canvas id="wPic" role="img" aria-label="The picture with this color's areas outlined"></canvas>
+  <p id="wNote" role="status"></p>
+  <label class="tick"><input type="checkbox" id="wFade" checked> Fade everything else</label>
+  <div class="row"><button class="btn" id="wPrev">Previous color</button><button class="go" id="wNext">Next color</button></div>
+</dialog>
+
+<dialog id="supplies"><form method="dialog"><button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h2>My supplies</h2>
+  <p>Tap what you have. The easel guide then mixes from your own colors and picks from your own brushes.</p>
+  <div class="pickers"><label for="supMed">Supplies for</label><select id="supMed"></select></div>
+  <p id="supNote" role="status"></p>
+  <div id="supColors"><h3 id="supCT">Colors</h3><div class="own" id="supC"></div>
+  <form id="supAdd"><label for="supName">Add a color that is not listed</label><div class="row"><input id="supName" maxlength="40" placeholder="Color name" autocomplete="off"><input id="supHex" type="color" value="#b05a7a" aria-label="What it looks like"><button class="btn">Add</button></div></form></div>
+  <h3 id="supTT"></h3><div class="own" id="supT"></div>
+</dialog>
+
+<dialog id="finish"><form method="dialog"><button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h2 id="fiT">Mark as finished</h2>
+  <p id="fiNote" role="status"></p>
+  <img id="fiPic" alt="" hidden>
+  <div class="row"><label class="btn" for="fiPhoto" id="fiPick">Add a photo of it</label><input id="fiPhoto" class="file" type="file" accept="image/*"></div>
+  <label class="lab" for="fiName">Title</label><input id="fiName" maxlength="80" autocomplete="off">
+  <label class="lab" for="fiText">Notes (optional)</label><textarea id="fiText" rows="3" maxlength="1500" placeholder="Size, colors I used, what I learned"></textarea>
+  <div class="row"><button class="go" id="fiSave">Add to finished pieces</button><button class="btn" id="fiGet">Save picture</button><button class="btn" id="fiBack">Move back to in progress</button><button class="btn" id="fiDel">Delete</button></div>
+</dialog>
+
+<dialog id="stuck" aria-labelledby="stT"><form method="dialog"><button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h2 id="stT">This piece did not open</h2>
+  <p id="stWhy"></p>
+  <div class="row"><label class="btn" for="stPhoto" id="stPick">Choose the photo again</label><input id="stPhoto" class="file" type="file" accept="image/*"><button class="go" id="stAgain">Try again</button><button class="btn" id="stBack">Bring it back</button></div>
+  <p id="stErr" class="fine"></p>
+</dialog>
+
+<dialog id="rescue" aria-labelledby="reT"><form method="dialog"><button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h2 id="reT">Bring a piece back</h2>
+  <p>This makes a fresh copy with your step, checked items, canvas size and notes. The original stays where it is until you delete it.</p>
+  <div id="rePick"><label for="reWhich">Which piece?</label> <select id="reWhich"></select></div>
+  <img id="reThumb" alt="" hidden>
+  <p id="reHow"></p>
+  <div class="row"><label class="btn" for="rePhoto" id="reAdd">Choose the photo</label><input id="rePhoto" class="file" type="file" accept="image/*"><button class="btn" id="reSmall">Use the small saved picture</button><button class="btn" id="reTry">Try opening the original</button></div>
+  <p id="reNote" role="status"></p>
+  <p id="reErr" class="fine"></p>
+</dialog>
+
+<dialog id="inspire" aria-labelledby="inT"><form method="dialog"><button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h2 id="inT">How about this?</h2>
+  <img id="inPic" alt="">
+  <div id="inWhat" role="status"><h3 id="inName"></h3><p id="inBy" class="fine"></p>
+    <div id="inMed"><canvas id="inSw" width="340" height="150"></canvas><p><b id="inWith"></b><span id="inWhy"></span></p></div>
+    <p id="inTip"></p></div>
+  <div class="row"><button class="go" id="inApp">Digital project</button><button class="go" id="inEasel">Physical project</button><button class="btn" id="inNext">Show me another</button></div>
+</dialog>
+
+<dialog id="mediums"><form method="dialog"><button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2>Medium</h2><div class="cards" id="cards2"></div></dialog>
+
+<dialog id="maker"><form method="dialog"><button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h2 id="mkTitle"></h2>
+  <p id="mkNote" role="status"></p>
+  <div class="row" id="mkBtns"></div>
+</dialog>
+
+<dialog id="exporter"><form method="dialog"><button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h2>Print or save</h2>
+  <div class="lead"><canvas id="exPic"></canvas><div>
+    <div class="lab">What to print</div><div class="seg" id="exWhat" role="group"><button data-what="art">My painting</button><button data-what="blank">Blank drawing</button></div>
+    <label class="tick"><input type="checkbox" id="exLines" checked> Keep the ink lines on top</label></div></div>
+  <div class="gopts"><label for="exSize">Print size</label><select id="exSize"></select></div>
+    <div class="ownsize" id="exOwn" hidden><label for="exW">Width</label><input id="exW" type="number" inputmode="decimal" min="1" step="any"><label for="exH">Height</label><input id="exH" type="number" inputmode="decimal" min="1" step="any"><select id="exU" aria-label="Unit"><option value="in">inches</option><option value="cm">cm</option></select></div>
+    <div id="exFitRow" hidden><div class="seg" id="exFit" role="group" aria-label="How the picture fits"><button data-fit="crop">Fill and trim</button><button data-fit="whole">Whole picture</button></div><label class="tick" id="exPosRow">Move the picture <input id="exPos" type="range" min="0" max="100"></label></div>
+    <p id="exSizeNote" class="fine" role="status"></p>
+  <div class="lab">File</div>
+  <div class="files" id="exFiles"></div>
+  <p id="exNote" role="status"></p>
+  <img id="exImg" alt="Your finished painting" hidden>
+</dialog>
+
+<dialog id="menu"><form method="dialog"><button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h2>Options</h2>
+  <div class="lab">Lines</div><div class="seg" id="lines2" role="group"><button data-lines="gentle">Gentle pencil</button><button data-lines="sharp">Sharp ink</button></div>
+  <div class="lab">How to paint</div><div class="seg" id="mode2" role="group"><button data-mode="free">Freeform</button><button data-mode="num">By number</button></div>
+  <label class="tick" id="stayRow"><input type="checkbox" id="stay" checked> Keep each stroke inside its shape</label>
+  <div class="row"><button class="go" id="markDone">Mark as finished</button><button class="btn" id="clear">Start over</button></div>
+</dialog>
+
+<script src="subjects.js"></script>
+<script src="engine.js"></script>
+<script src="sketch.js"></script>
+<script src="trace.js"></script>
+<script src="supplies.js"></script>
+<script src="guide.js"></script>
+<script src="coach.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
